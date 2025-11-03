@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoHighLevel SaaS Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px 0;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            padding: 0 25px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .logo i {
+            font-size: 28px;
+            margin-right: 12px;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0 15px;
+        }
+
+        .nav-links li {
+            margin-bottom: 8px;
+        }
+
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-links i {
+            font-size: 20px;
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .view-toggle {
+            display: flex;
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 5px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 25px;
+        }
+
+        .toggle-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Dashboard Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 24px;
+        }
+
+        .stat-info h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Dashboard Tiles */
+        .tiles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .tile {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .tile:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .tile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .tile-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .tile-header i {
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .tile-content {
+            margin-bottom: 20px;
+        }
+
+        .tile-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--light-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress {
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        /* Charts */
+        .charts-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+        }
+
+        .activity-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+            cursor: pointer;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .activity-content h4 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .activity-content p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+
+        .activity-time {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .charts-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+            }
+            .logo h1, .nav-links span {
+                display: none;
+            }
+            .nav-links a {
+                justify-content: center;
+                padding: 15px;
+            }
+            .nav-links i {
+                margin-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tiles-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .user-info {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <i class="fas fa-rocket"></i>
+                <h1>GoHighLevel SaaS</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li><a href="#"><i class="fas fa-users"></i> <span>Clients</span></a></li>
+                <li><a href="#"><i class="fas fa-phone-alt"></i> <span>AI Calls</span></a></li>
+                <li><a href="#"><i class="fas fa-sms"></i> <span>SMS/Texts</span></a></li>
+                <li><a href="#"><i class="fas fa-envelope"></i> <span>Emails</span></a></li>
+                <li><a href="#"><i class="fas fa-file-invoice-dollar"></i> <span>Billing</span></a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> <span>Analytics</span></a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h2>Dashboard Overview</h2>
+                <div class="user-info">
+                    <div class="user-avatar">AD</div>
+                    <div>
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Toggle -->
+            <div class="view-toggle">
+                <div class="toggle-btn active">Admin View</div>
+                <div class="toggle-btn">Client View</div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-container">
+                <div class="stat-card" id="clients-stat">
+                    <div class="stat-icon" style="background: rgba(67, 97, 238, 0.1); color: var(--primary);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>1,248</h3>
+                        <p>Active Clients</p>
+                    </div>
+                </div>
+                <div class="stat-card" id="calls-stat">
+                    <div class="stat-icon" style="background: rgba(76, 201, 240, 0.1); color: var(--success);">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>3,742</h3>
+                        <p>AI Calls Handled</p>
+                    </div>
+                </div>
+                <div class="stat-card" id="sms-stat">
+                    <div class="stat-icon" style="background: rgba(247, 37, 133, 0.1); color: var(--warning);">
+                        <i class="fas fa-sms"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>12,589</h3>
+                        <p>SMS Sent</p>
+                    </div>
+                </div>
+                <div class="stat-card" id="revenue-stat">
+                    <div class="stat-icon" style="background: rgba(58, 12, 163, 0.1); color: var(--secondary);">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>$42,580</h3>
+                        <p>Monthly Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Tiles -->
+            <div class="tiles-container">
+                <div class="tile" id="ai-call-tile">
+                    <div class="tile-header">
+                        <h3>AI Call Analytics</h3>
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="tile-content">
+                        <p>AI call answering and routing performance</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 78%; background: var(--primary);"></div>
+                        </div>
+                        <p>78% Success Rate</p>
+                    </div>
+                    <div class="tile-footer">
+                        <span>Last 30 days</span>
+                        <a href="#">View Details</a>
+                    </div>
+                </div>
+                <div class="tile" id="onboarding-tile">
+                    <div class="tile-header">
+                        <h3>Onboarding Automation</h3>
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="tile-content">
+                        <p>New client onboarding progress</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 92%; background: var(--success);"></div>
+                        </div>
+                        <p>92% Automated</p>
+                    </div>
+                    <div class="tile-footer">
+                        <span>This month</span>
+                        <a href="#">View Details</a>
+                    </div>
+                </div>
+                <div class="tile" id="workflows-tile">
+                    <div class="tile-header">
+                        <h3>Communication Workflows</h3>
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="tile-content">
+                        <p>Active SMS, email, and call workflows</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 65%; background: var(--warning);"></div>
+                        </div>
+                        <p>65 Workflows Active</p>
+                    </div>
+                    <div class="tile-footer">
+                        <span>Across all clients</span>
+                        <a href="#">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts -->
+            <div class="charts-container">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Revenue & Communication Trends</h3>
+                        <div>
+                            <select id="timeframe-select">
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                                <option>Last 90 Days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Communication Distribution</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="communicationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Feed -->
+            <div class="activity-feed">
+                <div class="chart-header">
+                    <h3>Recent Activity</h3>
+                    <a href="#" id="view-all-activity">View All</a>
+                </div>
+                <div class="activity-list">
+                    <div class="activity-item" id="activity-1">
+                        <div class="activity-icon" style="background: var(--primary);">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>New Client Onboarded</h4>
+                            <p>Tech Solutions Inc. has been successfully onboarded</p>
+                            <div class="activity-time">10 minutes ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item" id="activity-2">
+                        <div class="activity-icon" style="background: var(--success);">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>AI Call Handled</h4>
+                            <p>Vapi AI successfully routed a high-intent lead</p>
+                            <div class="activity-time">45 minutes ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item" id="activity-3">
+                        <div class="activity-icon" style="background: var(--warning);">
+                            <i class="fas fa-sms"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>SMS Sequence Triggered</h4>
+                            <p>Welcome sequence sent to new client contacts</p>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item" id="activity-4">
+                        <div class="activity-icon" style="background: var(--secondary);">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Payment Processed</h4>
+                            <p>Monthly subscription payment for Marketing Pros</p>
+                            <div class="activity-time">5 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="clients-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Client Management</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="client-search">Search Clients</label>
+                    <input type="text" id="client-search" class="form-control" placeholder="Enter client name...">
+                </div>
+                <div class="form-group">
+                    <label for="client-status">Filter by Status</label>
+                    <select id="client-status" class="form-control">
+                        <option>All Clients</option>
+                        <option>Active</option>
+                        <option>Inactive</option>
+                        <option>Trial</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-primary">Add New Client</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="ai-calls-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>AI Call Analytics</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="call-date-range">Date Range</label>
+                    <select id="call-date-range" class="form-control">
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                        <option>Last 90 Days</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="call-type">Call Type</label>
+                    <select id="call-type" class="form-control">
+                        <option>All Calls</option>
+                        <option>Inbound</option>
+                        <option>Outbound</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-primary">Export Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="onboarding-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Onboarding Automation</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="onboarding-status">Onboarding Status</label>
+                    <select id="onboarding-status" class="form-control">
+                        <option>All Clients</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                        <option>Stalled</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="onboarding-date">Date Range</label>
+                    <input type="date" id="onboarding-date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-primary">Run Automation Report</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="workflows-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>Communication Workflows</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="workflow-type">Workflow Type</label>
+                    <select id="workflow-type" class="form-control">
+                        <option>All Workflows</option>
+                        <option>SMS Sequences</option>
+                        <option>Email Campaigns</option>
+                        <option>Call Triggers</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="workflow-status">Status</label>
+                    <select id="workflow-status" class="form-control">
+                        <option>Active</option>
+                        <option>Paused</option>
+                        <option>Completed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-primary">Create New Workflow</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Charts
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        const revenueChart = new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                datasets: [
+                    {
+                        label: 'Revenue',
+                        data: [32000, 35000, 38000, 37000, 39000, 41000, 42580],
+                        borderColor: '#4361ee',
+                        backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'AI Calls',
+                        data: [2800, 3100, 3200, 3400, 3500, 3600, 3742],
+                        borderColor: '#4cc9f0',
+                        backgroundColor: 'rgba(76, 201, 240, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            drawBorder: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        const communicationCtx = document.getElementById('communicationChart').getContext('2d');
+        const communicationChart = new Chart(communicationCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['AI Calls', 'SMS', 'Emails', 'Forms'],
+                datasets: [{
+                    data: [35, 40, 20, 5],
+                    backgroundColor: [
+                        '#4361ee',
+                        '#4cc9f0',
+                        '#f72585',
+                        '#3a0ca3'
+                    ],
+                    borderWidth: 0,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+
+        // Modal functionality
+        const modals = {
+            'clients-stat': 'clients-modal',
+            'calls-stat': 'ai-calls-modal',
+            'sms-stat': 'workflows-modal',
+            'revenue-stat': 'clients-modal',
+            'ai-call-tile': 'ai-calls-modal',
+            'onboarding-tile': 'onboarding-modal',
+            'workflows-tile': 'workflows-modal',
+            'activity-1': 'clients-modal',
+            'activity-2': 'ai-calls-modal',
+            'activity-3': 'workflows-modal',
+            'activity-4': 'clients-modal'
+        };
+
+        // Add click events to open modals
+        Object.keys(modals).forEach(elementId => {
+            document.getElementById(elementId).addEventListener('click', function() {
+                document.getElementById(modals[elementId]).style.display = 'flex';
+            });
+        });
+
+        // Close modals when clicking the X
+        document.querySelectorAll('.close-modal').forEach(closeBtn => {
+            closeBtn.addEventListener('click', function() {
+                this.closest('.modal').style.display = 'none';
+            });
+        });
+
+        // Close modals when clicking outside the content
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+
+        // Toggle between Admin and Client views
+        document.querySelectorAll('.toggle-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.toggle-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // In a real implementation, this would switch the dashboard view
+                if (this.textContent === 'Client View') {
+                    document.querySelector('.header h2').textContent = 'Client Dashboard';
+                    document.querySelector('.user-avatar').textContent = 'CU';
+                    document.querySelector('.user-info h4').textContent = 'Client User';
+                    document.querySelector('.user-info p').textContent = 'Premium Client';
+                    
+                    // Update stats for client view
+                    document.querySelector('#clients-stat h3').textContent = '24';
+                    document.querySelector('#clients-stat p').textContent = 'My Campaigns';
+                    document.querySelector('#calls-stat h3').textContent = '142';
+                    document.querySelector('#calls-stat p').textContent = 'My Calls';
+                    document.querySelector('#sms-stat h3').textContent = '892';
+                    document.querySelector('#sms-stat p').textContent = 'My SMS';
+                    document.querySelector('#revenue-stat h3').textContent = '$2,480';
+                    document.querySelector('#revenue-stat p').textContent = 'My Revenue';
+                } else {
+                    document.querySelector('.header h2').textContent = 'Dashboard Overview';
+                    document.querySelector('.user-avatar').textContent = 'AD';
+                    document.querySelector('.user-info h4').textContent = 'Admin User';
+                    document.querySelector('.user-info p').textContent = 'Administrator';
+                    
+                    // Reset stats for admin view
+                    document.querySelector('#clients-stat h3').textContent = '1,248';
+                    document.querySelector('#clients-stat p').textContent = 'Active Clients';
+                    document.querySelector('#calls-stat h3').textContent = '3,742';
+                    document.querySelector('#calls-stat p').textContent = 'AI Calls Handled';
+                    document.querySelector('#sms-stat h3').textContent = '12,589';
+                    document.querySelector('#sms-stat p').textContent = 'SMS Sent';
+                    document.querySelector('#revenue-stat h3').textContent = '$42,580';
+                    document.querySelector('#revenue-stat p').textContent = 'Monthly Revenue';
+                }
+            });
+        });
+
+        // Timeframe selector functionality
+        document.getElementById('timeframe-select').addEventListener('change', function() {
+            const selectedValue = this.value;
+            alert(`Timeframe changed to: ${selectedValue}. In a real application, this would update the chart data.`);
+        });
+
+        // View all activity functionality
+        document.getElementById('view-all-activity').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Viewing all activity. In a real application, this would navigate to the full activity log.');
+        });
+
+        // Navigation functionality
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-links a').forEach(a => {
+                    a.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                const pageName = this.querySelector('span').textContent;
+                document.querySelector('.header h2').textContent = `${pageName} Overview`;
+                
+                alert(`Navigating to ${pageName} page. In a real application, this would load the appropriate content.`);
+            });
+        });
+
+        // Form submission handlers
+        document.querySelectorAll('.btn-primary').forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = this.closest('.modal-content');
+                if (modal) {
+                    const modalTitle = modal.querySelector('.modal-header h2').textContent;
+                    alert(`Form submitted for: ${modalTitle}. In a real application, this would process the form data.`);
+                }
+            });
+        });
+
+        // Simulate real-time updates
+        setInterval(() => {
+            // Randomly update one of the stats to simulate real-time data
+            const stats = document.querySelectorAll('.stat-info h3');
+            const randomStat = stats[Math.floor(Math.random() * stats.length)];
+            const currentValue = parseInt(randomStat.textContent.replace(/[^0-9]/g, ''));
+            const newValue = currentValue + Math.floor(Math.random() * 10) + 1;
+            
+            if (randomStat.parentElement.querySelector('p').textContent.includes('Revenue')) {
+                randomStat.textContent = `$${newValue.toLocaleString()}`;
+            } else {
+                randomStat.textContent = newValue.toLocaleString();
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
